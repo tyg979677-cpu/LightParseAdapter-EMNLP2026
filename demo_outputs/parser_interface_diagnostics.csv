@@ -1,0 +1,6 @@
+Condition,Native parser,Fixed candidate,Routed policy,Gold upper,Interpretation
+Stanza+LogReg,0.4601,0.4960,0.5178,0.6678,Positive case: routing keeps useful adaptation and avoids unsafe blind adaptation.
+Stanza+Jieba,0.4601,0.3418,0.5229,0.6678,Stress test: Jieba is useful only when admitted by a parser-aware route.
+Stanza+BiLSTM,0.4601,0.4860,0.4860,0.6678,Better boundary modeling does not guarantee higher parsing utility.
+HanLP diagnostic,0.3801,0.2367,0.3230,0.3294,Negative case: external boundaries can conflict with the parser interface.
+Trankit diagnostic,0.5158,0.4395,0.5131,0.5996,Near-neutral routed case: routing avoids most blind-adaptation loss.

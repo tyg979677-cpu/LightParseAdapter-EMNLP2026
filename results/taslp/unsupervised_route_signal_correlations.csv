@@ -1,0 +1,17 @@
+﻿scope,signal,pearson_with_las_gain,spearman_with_las_gain
+sentence_pool,raw_minus_adapted_tokens,0.29263264508813475,0.34942643539669827
+sentence_pool,raw_adapted_boundary_f1,-0.2430572028682198,-0.2525127194353344
+sentence_pool,raw_adapted_boundary_jaccard_distance,0.24553019892991476,0.25253611749529603
+sentence_pool,raw_adapted_span_f1,-0.259731982306905,-0.26532383856110464
+sentence_pool,raw_adapted_span_jaccard_distance,0.24634356334081417,0.26537024293337463
+sentence_pool,mean_token_length_delta,0.19737734174233124,0.294826674597311
+sentence_pool,token_length_variance_delta,-0.06406034431146526,0.12923124055146934
+sentence_pool,token_length_variance_ratio,0.06308874222562422,0.12211017167629297
+treebank_macro,raw_minus_adapted_tokens,0.9336746999077866,0.7
+treebank_macro,raw_adapted_boundary_f1,-0.8727238071743304,-0.8999999999999998
+treebank_macro,raw_adapted_boundary_jaccard_distance,0.8531503059245426,0.7999999999999999
+treebank_macro,raw_adapted_span_f1,-0.873599971787505,-0.7999999999999999
+treebank_macro,raw_adapted_span_jaccard_distance,0.8318609051297563,0.7999999999999999
+treebank_macro,mean_token_length_delta,0.9351872458928281,0.6
+treebank_macro,token_length_variance_delta,-0.42632800571098123,-0.3
+treebank_macro,token_length_variance_ratio,0.8425303117616749,0.6

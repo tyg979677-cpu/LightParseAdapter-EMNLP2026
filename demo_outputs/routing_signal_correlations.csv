@@ -1,0 +1,5 @@
+Scope,Signal,Pearson with LAS gain,Spearman with LAS gain
+sentence_pool,raw_minus_adapted_tokens,0.2926,0.3494
+sentence_pool,raw_adapted_boundary_f1,-0.2431,-0.2525
+treebank_macro,raw_minus_adapted_tokens,0.9337,0.7000
+treebank_macro,raw_adapted_boundary_f1,-0.8727,-0.9000

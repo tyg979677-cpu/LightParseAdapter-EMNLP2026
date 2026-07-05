@@ -1,0 +1,20 @@
+trankit import: ok
+trankit version: 1.1.2
+pipeline load/evaluation: failed
+error_type: BadZipFile
+error_message: File is not a zip file
+traceback:
+Traceback (most recent call last):
+  File "/Volumes/Extreme SSD/VScode/ud-boundary-tokenization/scripts/evaluate_trankit_probe.py", line 20, in main
+    pipeline = trankit.Pipeline("chinese", gpu=False, cache_dir=str(args.cache_dir))
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/trankit/pipeline.py", line 71, in __init__
+    download(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/trankit/utils/base_utils.py", line 114, in download
+    unzip(lang_dir, '{}.zip'.format(language))
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/trankit/utils/base_utils.py", line 89, in unzip
+    with zipfile.ZipFile(os.path.join(dir, filename)) as f:
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/zipfile.py", line 1269, in __init__
+    self._RealGetContents()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/zipfile.py", line 1336, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file

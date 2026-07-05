@@ -1,0 +1,6 @@
+Treebank,Threshold,Mean raw-minus-adapted tokens,Selected path,Raw,Adapted,LOTO routed
+UD_Chinese-CFL,-2.5000,-1.1353,adapted,0.3544,0.3456,0.3456
+UD_Chinese-GSD,-1.0000,-0.6780,adapted,0.5264,0.6360,0.6360
+UD_Chinese-GSDSimp,-1.0000,-2.6760,raw,0.7464,0.6460,0.7464
+UD_Chinese-HK,-1.0000,0.1046,adapted,0.3080,0.4089,0.4089
+UD_Chinese-PUD,-1.0000,-0.2480,adapted,0.3651,0.4433,0.4433

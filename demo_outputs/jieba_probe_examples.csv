@@ -1,0 +1,13 @@
+﻿Case,Sentence,Boundary source,Token count,Token-count reduction vs character,Boundary overlap vs character,Boundary mismatch vs character,Tokens
+general_nlp,我喜欢自然语言处理。,Character baseline,10,0,1.0000,0.0000,我 / 喜 / 欢 / 自 / 然 / 语 / 言 / 处 / 理 / 。
+general_nlp,我喜欢自然语言处理。,Lexicon adapter,4,6,0.3333,0.6667,我 / 喜欢 / 自然语言处理 / 。
+general_nlp,我喜欢自然语言处理。,Jieba segmenter,5,5,0.4444,0.5556,我 / 喜欢 / 自然语言 / 处理 / 。
+medical_term,患者被诊断为非小细胞肺癌。,Character baseline,13,0,1.0000,0.0000,患 / 者 / 被 / 诊 / 断 / 为 / 非 / 小 / 细 / 胞 / 肺 / 癌 / 。
+medical_term,患者被诊断为非小细胞肺癌。,Lexicon adapter,8,5,0.5833,0.4167,患 / 者 / 被 / 诊 / 断 / 为 / 非小细胞肺癌 / 。
+medical_term,患者被诊断为非小细胞肺癌。,Jieba segmenter,9,4,0.6667,0.3333,患者 / 被 / 诊断 / 为 / 非 / 小 / 细胞 / 肺癌 / 。
+patent_term,本发明涉及一种图像特征提取方法。,Character baseline,16,0,1.0000,0.0000,本 / 发 / 明 / 涉 / 及 / 一 / 种 / 图 / 像 / 特 / 征 / 提 / 取 / 方 / 法 / 。
+patent_term,本发明涉及一种图像特征提取方法。,Lexicon adapter,11,5,0.6667,0.3333,本 / 发 / 明 / 涉 / 及 / 一 / 种 / 图像特征提取 / 方 / 法 / 。
+patent_term,本发明涉及一种图像特征提取方法。,Jieba segmenter,7,9,0.4000,0.6000,本发明 / 涉及 / 一种 / 图像 / 特征提取 / 方法 / 。
+classical_style,学而时习之，不亦说乎。,Character baseline,11,0,1.0000,0.0000,学 / 而 / 时 / 习 / 之 / ， / 不 / 亦 / 说 / 乎 / 。
+classical_style,学而时习之，不亦说乎。,Lexicon adapter,11,0,1.0000,0.0000,学 / 而 / 时 / 习 / 之 / ， / 不 / 亦 / 说 / 乎 / 。
+classical_style,学而时习之，不亦说乎。,Jieba segmenter,11,0,1.0000,0.0000,学 / 而 / 时 / 习 / 之 / ， / 不 / 亦 / 说 / 乎 / 。

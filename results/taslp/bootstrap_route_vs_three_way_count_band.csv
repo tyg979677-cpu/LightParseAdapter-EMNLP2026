@@ -1,0 +1,7 @@
+﻿delta,ci_low,ci_high,p_value,dataset,n,baseline_col,system_col
+0.02549999186712798,0.004615613973476983,0.04618610591209132,0.0176,UD_Chinese-CFL,451,policy_span_las,three_way_count_span_las
+0.0,0.0,0.0,1.0,UD_Chinese-GSD,500,policy_span_las,three_way_count_span_las
+0.0,0.0,0.0,1.0,UD_Chinese-GSDSimp,500,policy_span_las,three_way_count_span_las
+0.0,0.0,0.0,1.0,UD_Chinese-HK,1004,policy_span_las,three_way_count_span_las
+0.0,0.0,0.0,1.0,UD_Chinese-PUD,1000,policy_span_las,three_way_count_span_las
+0.003328653062829151,0.0005584096971085088,0.0060829598017832255,0.019,MACRO_SENTENCE_POOL,3455,policy_span_las,three_way_count_span_las

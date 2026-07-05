@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "LightParseAdapter: A Lightweight Adaptive Tokenization Interface for Chinese Dependency Parsing"
+message: "If you use this toolkit or the cached results, please cite the accompanying system-demonstration manuscript."
+type: software
+authors:
+  - family-names: "Zhang"
+    given-names: "Na"
+  - family-names: "You"
+    given-names: "Tingrui"
+  - family-names: "Xiong"
+    given-names: "Ling"
+  - family-names: "Li"
+    given-names: "Jimei"
+year: 2026
+license: MIT
+keywords:
+  - Chinese dependency parsing
+  - Universal Dependencies
+  - parser-tokenizer-treebank compatibility
+  - adaptive tokenization interface
+  - boundary adaptation
+  - unsupervised routing
+  - system demonstration

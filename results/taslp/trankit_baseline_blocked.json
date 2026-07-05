@@ -1,0 +1,11 @@
+{
+  "status": "blocked",
+  "reason": "Trankit pretrained model could not be loaded.",
+  "lang": "chinese",
+  "embedding": "xlm-roberta-base",
+  "cache_dir": "models/trankit",
+  "error_type": "RuntimeError",
+  "error_message": "Failed to import adapters.wrappers.model because of the following error (look up to see its traceback):\ncannot import name '_CAN_RECORD_REGISTRY' from 'transformers.utils.generic' (/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/transformers/utils/generic.py)",
+  "known_model_url": "http://nlp.uoregon.edu/download/trankit/v1.0.0/xlm-roberta-base/chinese.zip",
+  "interpretation": "The baseline script is ready, but the official Trankit model server did not provide a valid zip in this environment."
+}

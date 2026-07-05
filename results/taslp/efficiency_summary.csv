@@ -1,0 +1,2 @@
+﻿parser,raw_seconds_per_sentence,adapted_seconds_per_sentence,gold_seconds_per_sentence,adapted_vs_raw_ratio,sentences
+HanLP,0.013150263411576176,0.013778346334584057,0.012291888143835581,1.0477620031896075,3455

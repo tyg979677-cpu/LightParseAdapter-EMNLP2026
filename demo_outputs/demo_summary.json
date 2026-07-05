@@ -1,0 +1,19 @@
+{
+  "main_claim": "Boundary adaptation is useful only when the parser interface is compatible with the target treebank.",
+  "raw_macro_span_las": 0.4601,
+  "two_way_macro_span_las": 0.5178,
+  "three_way_macro_span_las": 0.5229,
+  "blind_stanza_jieba_macro_span_las": 0.3418,
+  "two_way_gain_vs_raw": 0.05770000000000003,
+  "three_way_gain_vs_raw": 0.06280000000000002,
+  "boundary_probe_ms_per_sentence_mean": 0.0557,
+  "boundary_probe_ms_per_sentence_p95": 0.1048,
+  "report_regeneration_seconds_mean": 4.0611,
+  "efficiency_provenance": "measured by scripts/benchmark_boundary_probe.py",
+  "gold_macro_span_las": 0.6678,
+  "generated_figures": [
+    "figures\\main_stanza_span_las.png",
+    "figures\\parser_interface_diagnostics.png",
+    "figures\\jieba_probe_examples.png"
+  ]
+}

@@ -1,0 +1,7 @@
+﻿delta,ci_low,ci_high,p_value,dataset,n,baseline_col,system_col
+-0.04235060852467936,-0.058736623568116854,-0.026659829924696905,0.0,UD_Chinese-CFL,451,raw_span_las,joint_hybrid_span_las
+-0.12341500715087227,-0.13694407044354615,-0.10982396711690849,0.0,UD_Chinese-GSD,500,raw_span_las,joint_hybrid_span_las
+-0.12680464304145095,-0.14044913296639047,-0.1132865588507598,0.0,UD_Chinese-GSDSimp,500,raw_span_las,joint_hybrid_span_las
+-0.013272286851809683,-0.028941223942037072,0.002767893783293205,0.0998,UD_Chinese-HK,1004,raw_span_las,joint_hybrid_span_las
+-0.0756623940575555,-0.08415080295012699,-0.0677063577992962,0.0,UD_Chinese-PUD,1000,raw_span_las,joint_hybrid_span_las
+-0.06749572202534426,-0.07382041071808172,-0.061145763676258534,0.0,MACRO_SENTENCE_POOL,3455,raw_span_las,joint_hybrid_span_las
