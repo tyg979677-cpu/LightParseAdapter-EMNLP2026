@@ -98,6 +98,15 @@ result = router.probe(text)   # route, drift, boundary_iou
 
 Corpus-level checks and Markdown reports are available through `router.probe_corpus(sentences)` and `router.corpus_report_markdown(...)` — the same code path that powers the demo's bring-your-own-corpus check.
 
+The engine is extensible: any callable that maps a sentence to a token list plugs in as a first-class boundary source, usable everywhere the built-in four are:
+
+```python
+router.register_source("my_segmenter", my_model.tokenize)
+result = router.probe_corpus(sentences, source="my_segmenter")
+```
+
+In the demo, every corpus check can also be exported as a one-click deployment config (`lightparse_config.json`) containing the route decision, the corpus profile, and the exact three-line API snippet that reproduces it.
+
 Public demo URL: <https://huggingface.co/spaces/tyg979677/LightParseAdapter>
 
 Package URL: <https://github.com/tyg979677-cpu/LightParseAdapter-EMNLP2026>

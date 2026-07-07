@@ -2,6 +2,7 @@
 import datetime
 import html
 import io
+import json
 import os
 import re
 import sys
@@ -525,6 +526,7 @@ def corpus_compatibility_check(pasted_text, uploaded_file, boundary_source, thre
             "<div class='decision-panel compact'>Paste or upload at least one Chinese sentence "
             f"(one per line; up to {BYOC_MAX_SENTENCES} are analyzed).</div>",
             None,
+            None,
         )
     source_key = SOURCE_TO_ENGINE.get(boundary_source, "lexicon")
     if source_key == "character":
@@ -532,12 +534,13 @@ def corpus_compatibility_check(pasted_text, uploaded_file, boundary_source, thre
             "<div class='decision-panel compact'>Choose a candidate boundary source other than the character "
             "baseline: the corpus check compares a candidate against the character-level raw probe.</div>",
             None,
+            None,
         )
     ROUTER.threshold = float(threshold)
     try:
         result = ROUTER.probe_corpus(sentences, source=source_key)
     except RuntimeError as exc:
-        return f"<div class='decision-panel compact'>{html.escape(str(exc))}</div>", None
+        return f"<div class='decision-panel compact'>{html.escape(str(exc))}</div>", None, None
 
     # most divergent sentences: useful for manual review
     scored = sorted(
@@ -603,6 +606,33 @@ def corpus_compatibility_check(pasted_text, uploaded_file, boundary_source, thre
     report_path = Path(tempfile.gettempdir()) / f"lightparse_corpus_report_{stamp}.md"
     report_path.write_text(report_md, encoding="utf-8")
 
+    # One-click deployment config: the decision plus the exact snippet that
+    # reproduces it through the packaged TokenRoutingEngine API.
+    nearest_tb = (result.get("nearest_treebank") or {}).get("treebank")
+    config = {
+        "tool": "LightParseAdapter",
+        "generated_at": stamp,
+        "route": result["route"],
+        "boundary_source": source_key,
+        "count_drift_threshold": result["threshold"],
+        "corpus_profile": {
+            "n_sentences": result["n_sentences"],
+            "drift_mean": round(result["drift_mean"], 4),
+            "drift_std": round(result["drift_std"], 4),
+            "boundary_iou_mean": round(result["boundary_iou_mean"], 4),
+            "no_adaptation_signal": bool(result.get("no_adaptation_signal")),
+            "nearest_cached_treebank": nearest_tb,
+        },
+        "integration_python": (
+            "from ud_boundary_tokenization import TokenRoutingEngine\n"
+            f"router = TokenRoutingEngine(target_treebank={nearest_tb!r}, "
+            f"boundary_source={source_key!r}, threshold={result['threshold']})\n"
+            "result = router.probe_corpus(sentences)  # route, drift, boundary_iou"
+        ),
+    }
+    config_path = Path(tempfile.gettempdir()) / f"lightparse_config_{stamp}.json"
+    config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+
     panel = f"""
 <section class="probe-panel">
   <div class="decision-head">
@@ -630,7 +660,7 @@ def corpus_compatibility_check(pasted_text, uploaded_file, boundary_source, thre
   (1.000 = identical to the baseline, lower = more divergent).</p>
 </section>
 """
-    return panel, str(report_path)
+    return panel, str(report_path), str(config_path)
 
 
 def report_markdown():
@@ -1432,11 +1462,13 @@ with gr.Blocks(
             byoc_threshold = gr.Slider(minimum=-8.0, maximum=8.0, step=0.5, value=-1.0, label="Count-drift threshold")
         byoc_button = gr.Button("Run corpus compatibility check", variant="primary")
         byoc_output = gr.HTML(label="Corpus report")
-        byoc_download = gr.File(label="Download corpus compatibility report")
+        with gr.Row():
+            byoc_download = gr.File(label="Download corpus compatibility report (Markdown)")
+            byoc_config = gr.File(label="One-click deployment config (JSON + API snippet)")
         byoc_button.click(
             corpus_compatibility_check,
             [byoc_text, byoc_file, byoc_source, byoc_threshold],
-            [byoc_output, byoc_download],
+            [byoc_output, byoc_download, byoc_config],
             api_name="corpus_compatibility_check",
         )
         # Paste and upload are mutually exclusive: uploading a file clears the

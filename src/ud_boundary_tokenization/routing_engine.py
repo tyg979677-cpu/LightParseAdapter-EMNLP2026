@@ -178,6 +178,7 @@ class TokenRoutingEngine:
         self.boundary_source = boundary_source
         self.threshold = threshold
         self.lexicon = list(lexicon or DEFAULT_LEXICON)
+        self._custom_sources: dict[str, Any] = {}
         self.package_root = Path(package_root) if package_root else self._find_package_root()
         self.demo_outputs = self._find_demo_outputs()
         self._logreg: LogRegBoundaryAdapter | None = None
@@ -248,8 +249,34 @@ class TokenRoutingEngine:
             "logreg": self.logreg is not None,
         }
 
+    def register_source(self, name: str, tokenizer) -> None:
+        """Plug in a custom boundary source.
+
+        ``tokenizer`` is any callable mapping a sentence string to a list of
+        token strings whose concatenation equals the sentence. After
+        registration the source name can be used everywhere a built-in source
+        is accepted (``probe``, ``probe_corpus``, ``candidate_tokens``)::
+
+            router = TokenRoutingEngine(target_treebank="UD_Chinese-HK")
+            router.register_source("my_segmenter", my_model.tokenize)
+            result = router.probe_corpus(sentences, source="my_segmenter")
+        """
+        if not callable(tokenizer):
+            raise TypeError("tokenizer must be callable: (sentence: str) -> list[str]")
+        if name in {"character", "jieba", "logreg", "lexicon"}:
+            raise ValueError(f"{name!r} is a built-in source name")
+        self._custom_sources[name] = tokenizer
+
     def candidate_tokens(self, sentence: str, source: str | None = None) -> list[str]:
         source = source or self.boundary_source
+        if source in self._custom_sources:
+            tokens = list(self._custom_sources[source](sentence))
+            if "".join(tokens) != sentence:
+                raise ValueError(
+                    f"custom source {source!r} must return tokens that concatenate "
+                    "to the input sentence"
+                )
+            return tokens
         if source == "character":
             return character_tokens(sentence)
         if source == "jieba":
